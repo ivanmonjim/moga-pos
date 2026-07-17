@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.turbo/
+.DS_Store
+*.log
+.env
+.env.local
+apps/api/generated/
+apps/*/dist/
+packages/*/dist/
+.vite/

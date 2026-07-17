@@ -1,0 +1,91 @@
+/*
+  MOGA POS — design tokens.
+  La identidad de MOGA es intencionalmente oscura (no es un tema
+  seleccionable): fondo casi negro, tarjetas ligeramente más claras,
+  acento en degradado azul → púrpura tomado del logotipo oficial.
+*/
+:root {
+  --moga-bg: #0a0c12;
+  --moga-bg-elevated: #0f1219;
+  --moga-surface: #151824;
+  --moga-surface-2: #1c2030;
+  --moga-surface-hover: #22273a;
+  --moga-border: #2a2f42;
+  --moga-border-strong: #383f58;
+
+  --moga-text: #f3f4f8;
+  --moga-text-dim: #9298b0;
+  --moga-text-faint: #656b85;
+
+  --moga-blue: #3b7bf6;
+  --moga-purple: #8b5cf6;
+  --moga-accent: #6d6bf6;
+  --moga-accent-soft: rgba(109, 107, 246, 0.14);
+  --moga-gradient: linear-gradient(135deg, var(--moga-blue), var(--moga-purple));
+
+  --moga-good: #34c77b;
+  --moga-good-bg: rgba(52, 199, 123, 0.14);
+  --moga-warn: #f2b73f;
+  --moga-warn-bg: rgba(242, 183, 63, 0.14);
+  --moga-bad: #f2554b;
+  --moga-bad-bg: rgba(242, 85, 75, 0.14);
+
+  --moga-radius-sm: 8px;
+  --moga-radius: 14px;
+  --moga-radius-lg: 20px;
+
+  --moga-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --moga-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35), 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+
+  --moga-font-display: -apple-system, "Segoe UI", "Inter", system-ui, sans-serif;
+  --moga-font-body: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  --moga-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--moga-bg);
+  color: var(--moga-text);
+  font-family: var(--moga-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--moga-accent-soft);
+  color: var(--moga-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--moga-surface-2);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--moga-accent);
+  outline-offset: 2px;
+}

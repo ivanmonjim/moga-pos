@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: moga
+      POSTGRES_PASSWORD: moga_dev_password
+      POSTGRES_DB: moga_pos
+    ports:
+      - "5433:5432"
+    volumes:
+      - moga_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moga -d moga_pos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - moga_redis_data:/data
+
+volumes:
+  moga_pg_data:
+  moga_redis_data:
